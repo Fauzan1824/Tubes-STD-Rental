@@ -11,8 +11,8 @@ Aplikasi berbasis C++ CLI untuk mengelola data penyedia rental mobil, katalog mo
 
 | Nama | NIM | Penanda File Kontribusi |
 | :--- | :--- | :--- |
-| Fauzan Ahmad Choiry | `103012400120` | `*_103012400120.h` / `*_103012400120.cpp` |
-| Anggota 2 | `103012400180` | `*_103012400180.cpp` |
+| Fauzan Ahmad Choiry | `103012400120` |
+| A.Najwa Sabrina Nusawan | `103012400180` |
 
 ---
 
