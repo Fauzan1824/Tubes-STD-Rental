@@ -2,7 +2,6 @@
 #include "MLL-01/header/penyewa_103012400120.h"
 #include "MLL-01/header/kendaraan_103012400120.h"
 #include "MLL-01/header/transaksi_103012400120.h"
-#include "BST/bst_103012400120.h"
 #include "dummy_103012400120.h"
 
 using namespace std;
@@ -10,12 +9,11 @@ using namespace std;
 int main() {
     ListPenyedia LP;
     ListKendaraan LK;
-    BST T;
 
     createListPenyedia(LP);
     createListKendaraan(LK);
-    createBST(T);
 
+    // Memuat data dummy MLL-01 (5 Penyedia, 6 Mobil, 10 Relasi)
     loadDummyMLL(LP, LK);
 
     cout << "=== KATALOG MODEL MOBIL (CHILD - DLL) ===" << endl;
@@ -24,6 +22,7 @@ int main() {
     cout << "\n=== DAFTAR PENYEDIA & PENAWARAN MOBIL (PARENT SLL + RELASI DLL) ===" << endl;
     printAllPenyedia(LP);
 
+    // Pengujian Find Parent & Relasi
     cout << "\n=== UJI PENCARIAN PENYEDIA & RELASI ===" << endl;
     adrPenyedia cariP = findPenyedia(LP, "P01");
     if (cariP != NULL) {
@@ -35,6 +34,7 @@ int main() {
         }
     }
 
+    // Pengujian Delete Relasi
     cout << "\n=== UJI HAPUS RELASI PERTAMA PADA P01 ===" << endl;
     adrRelasi hapusR;
     deleteFirstRelasi(cariP->relasi, hapusR);

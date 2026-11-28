@@ -24,6 +24,7 @@ struct ListRelasi {
 };
 
 void createListRelasi(ListRelasi &L);
+bool isEmptyRelasi(ListRelasi L);
 adrRelasi allocateRelasi(infotypeRelasi x, adrKendaraan C);
 void insertFirstRelasi(ListRelasi &L, adrRelasi P);
 void insertLastRelasi(ListRelasi &L, adrRelasi P);

@@ -6,6 +6,12 @@ void createListPenyedia(ListPenyedia &L) {
     L.first = NULL;
 }
 
+bool isEmptyPenyedia(ListPenyedia L) {
+    // I.S. : list L terdefinisi
+    // F.S. : mengembalikan true jika L kosong (first == NULL), false jika tidak
+    return L.first == NULL;
+}
+
 adrPenyedia allocatePenyedia(infotypePenyedia x) {
     // I.S. : x berisi data penyedia
     // F.S. : mengembalikan alamat elemen baru yang info-nya x, next = NULL,
@@ -28,7 +34,7 @@ void insertLastPenyedia(ListPenyedia &L, adrPenyedia P) {
     // I.S. : list L mungkin kosong, P sudah dialokasikan
     // F.S. : P menjadi elemen terakhir list L
     adrPenyedia Q;
-    if (L.first == NULL) {
+    if (isEmptyPenyedia(L)) {
         L.first = P;
     } else {
         Q = L.first;
@@ -52,7 +58,7 @@ void deleteFirstPenyedia(ListPenyedia &L, adrPenyedia &P) {
     // I.S. : list L mungkin kosong
     // F.S. : jika L tidak kosong, elemen pertama dilepas dan alamatnya disimpan di P.
     //        jika L kosong, P = NULL
-    if (L.first == NULL) {
+    if (isEmptyPenyedia(L)) {
         P = NULL;
     } else {
         P = L.first;
@@ -66,7 +72,7 @@ void deleteLastPenyedia(ListPenyedia &L, adrPenyedia &P) {
     // F.S. : jika L tidak kosong, elemen terakhir dilepas dan alamatnya disimpan di P.
     //        jika L kosong, P = NULL
     adrPenyedia Q;
-    if (L.first == NULL) {
+    if (isEmptyPenyedia(L)) {
         P = NULL;
     } else if (L.first->next == NULL) {
         P = L.first;
@@ -113,10 +119,10 @@ void printAllPenyedia(ListPenyedia L) {
     // I.S. : list L mungkin kosong
     // F.S. : seluruh data penyedia beserta penawaran mobilnya tercetak,
     //        atau pesan "kosong" jika L kosong
-    adrPenyedia P = L.first;
-    if (P == NULL) {
+    if (isEmptyPenyedia(L)) {
         cout << "List Penyedia kosong." << endl;
     } else {
+        adrPenyedia P = L.first;
         while (P != NULL) {
             cout << "========================================" << endl;
             cout << "ID Penyedia : " << P->info.id_penyedia << endl;

@@ -7,6 +7,12 @@ void createListRelasi(ListRelasi &L) {
     L.last = NULL;
 }
 
+bool isEmptyRelasi(ListRelasi L) {
+    // I.S. : list L terdefinisi
+    // F.S. : mengembalikan true jika L kosong (first == NULL && last == NULL), false jika tidak
+    return (L.first == NULL && L.last == NULL);
+}
+
 adrRelasi allocateRelasi(infotypeRelasi x, adrKendaraan C) {
     // I.S. : x berisi data penawaran, C adalah alamat elemen Mobil yang ditawarkan
     // F.S. : mengembalikan alamat elemen relasi baru dengan info x, valChild = C,
@@ -22,7 +28,7 @@ adrRelasi allocateRelasi(infotypeRelasi x, adrKendaraan C) {
 void insertFirstRelasi(ListRelasi &L, adrRelasi P) {
     // I.S. : list L mungkin kosong, P sudah dialokasikan
     // F.S. : P menjadi elemen pertama list L
-    if (L.first == NULL) {
+    if (isEmptyRelasi(L)) {
         L.first = P;
         L.last = P;
     } else {
@@ -35,7 +41,7 @@ void insertFirstRelasi(ListRelasi &L, adrRelasi P) {
 void insertLastRelasi(ListRelasi &L, adrRelasi P) {
     // I.S. : list L mungkin kosong, P sudah dialokasikan
     // F.S. : P menjadi elemen terakhir list L
-    if (L.first == NULL) {
+    if (isEmptyRelasi(L)) {
         L.first = P;
         L.last = P;
     } else {
@@ -64,7 +70,7 @@ void deleteFirstRelasi(ListRelasi &L, adrRelasi &P) {
     // I.S. : list L mungkin kosong
     // F.S. : jika L tidak kosong, elemen pertama dilepas dan alamatnya disimpan di P.
     //        jika L kosong, P = NULL
-    if (L.first == NULL) {
+    if (isEmptyRelasi(L)) {
         P = NULL;
     } else if (L.first == L.last) {
         P = L.first;
@@ -82,7 +88,7 @@ void deleteLastRelasi(ListRelasi &L, adrRelasi &P) {
     // I.S. : list L mungkin kosong
     // F.S. : jika L tidak kosong, elemen terakhir dilepas dan alamatnya disimpan di P.
     //        jika L kosong, P = NULL
-    if (L.first == NULL) {
+    if (isEmptyRelasi(L)) {
         P = NULL;
     } else if (L.first == L.last) {
         P = L.first;
@@ -133,10 +139,10 @@ void printAllRelasi(ListRelasi L) {
     // I.S. : list L mungkin kosong
     // F.S. : seluruh penawaran di L tercetak beserta data mobilnya,
     //        atau pesan "belum ada penawaran" jika L kosong
-    adrRelasi P = L.first;
-    if (P == NULL) {
+    if (isEmptyRelasi(L)) {
         cout << "   (Belum ada penawaran mobil)" << endl;
     } else {
+        adrRelasi P = L.first;
         while (P != NULL) {
             if (P->valChild != NULL) {
                 cout << "   -> [" << P->valChild->info.id_mobil << "] "

@@ -47,8 +47,8 @@
 		<Unit filename="MLL-01/implementation/penyewa/penyewa_anggota1.cpp" />
 		<Unit filename="MLL-01/implementation/transaksi/transaksi_103012400180.cpp" />
 		<Unit filename="MLL-01/implementation/transaksi/transaksi_anggota1.cpp" />
-		<Unit filename="dummy.cpp" />
-		<Unit filename="dummy.h" />
+		<Unit filename="dummy_103012400120.cpp" />
+		<Unit filename="dummy_103012400120.h" />
 		<Unit filename="interface.cpp" />
 		<Unit filename="interface.h" />
 		<Unit filename="main.cpp" />

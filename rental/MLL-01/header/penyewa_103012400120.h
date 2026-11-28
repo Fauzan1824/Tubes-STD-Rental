@@ -23,6 +23,7 @@ struct ListPenyedia {
 };
 
 void createListPenyedia(ListPenyedia &L);
+bool isEmptyPenyedia(ListPenyedia L);
 adrPenyedia allocatePenyedia(infotypePenyedia x);
 void insertFirstPenyedia(ListPenyedia &L, adrPenyedia P);
 void insertLastPenyedia(ListPenyedia &L, adrPenyedia P);

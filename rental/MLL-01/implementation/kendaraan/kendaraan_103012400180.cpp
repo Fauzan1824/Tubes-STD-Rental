@@ -7,6 +7,12 @@ void createListKendaraan(ListKendaraan &L) {
     L.last = NULL;
 }
 
+bool isEmptyKendaraan(ListKendaraan L) {
+    // I.S. : list L terdefinisi
+    // F.S. : mengembalikan true jika L kosong (first == NULL && last == NULL), false jika tidak
+    return (L.first == NULL && L.last == NULL);
+}
+
 adrKendaraan allocateKendaraan(infotypeKendaraan x) {
     // I.S. : x berisi data mobil
     // F.S. : mengembalikan alamat elemen baru dengan info x, next = NULL, prev = NULL
@@ -20,7 +26,7 @@ adrKendaraan allocateKendaraan(infotypeKendaraan x) {
 void insertFirstKendaraan(ListKendaraan &L, adrKendaraan P) {
     // I.S. : list L mungkin kosong, P sudah dialokasikan
     // F.S. : P menjadi elemen pertama list L
-    if (L.first == NULL) {
+    if (isEmptyKendaraan(L)) {
         L.first = P;
         L.last = P;
     } else {
@@ -33,7 +39,7 @@ void insertFirstKendaraan(ListKendaraan &L, adrKendaraan P) {
 void insertLastKendaraan(ListKendaraan &L, adrKendaraan P) {
     // I.S. : list L mungkin kosong, P sudah dialokasikan
     // F.S. : P menjadi elemen terakhir list L
-    if (L.first == NULL) {
+    if (isEmptyKendaraan(L)) {
         L.first = P;
         L.last = P;
     } else {
@@ -62,7 +68,7 @@ void deleteFirstKendaraan(ListKendaraan &L, adrKendaraan &P) {
     // I.S. : list L mungkin kosong
     // F.S. : jika L tidak kosong, elemen pertama dilepas dan alamatnya disimpan di P.
     //        jika L kosong, P = NULL
-    if (L.first == NULL) {
+    if (isEmptyKendaraan(L)) {
         P = NULL;
     } else if (L.first == L.last) {
         P = L.first;
@@ -80,7 +86,7 @@ void deleteLastKendaraan(ListKendaraan &L, adrKendaraan &P) {
     // I.S. : list L mungkin kosong
     // F.S. : jika L tidak kosong, elemen terakhir dilepas dan alamatnya disimpan di P.
     //        jika L kosong, P = NULL
-    if (L.first == NULL) {
+    if (isEmptyKendaraan(L)) {
         P = NULL;
     } else if (L.first == L.last) {
         P = L.first;
@@ -129,10 +135,10 @@ adrKendaraan findKendaraan(ListKendaraan L, string id_mobil) {
 void printAllKendaraan(ListKendaraan L) {
     // I.S. : list L mungkin kosong
     // F.S. : seluruh data mobil di L tercetak, atau pesan "kosong" jika L kosong
-    adrKendaraan P = L.first;
-    if (P == NULL) {
+    if (isEmptyKendaraan(L)) {
         cout << "List Kendaraan kosong." << endl;
     } else {
+        adrKendaraan P = L.first;
         while (P != NULL) {
             cout << "ID Mobil   : " << P->info.id_mobil << endl;
             cout << "Merek      : " << P->info.merek << endl;

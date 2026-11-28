@@ -27,6 +27,7 @@ struct ListKendaraan {
 };
 
 void createListKendaraan(ListKendaraan &L);
+bool isEmptyKendaraan(ListKendaraan L);
 adrKendaraan allocateKendaraan(infotypeKendaraan x);
 void insertFirstKendaraan(ListKendaraan &L, adrKendaraan P);
 void insertLastKendaraan(ListKendaraan &L, adrKendaraan P);
