@@ -7,5 +7,6 @@
 #include "BST/bst_103012400120.h"
 
 void loadDummyMLL(ListPenyedia &LP, ListKendaraan &LK);
+void loadDummyBST(BST &T);
 
 #endif
