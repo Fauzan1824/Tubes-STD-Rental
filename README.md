@@ -1,5 +1,3 @@
-# Tubes-STD-Rental
-
 # Tubes-STD-Rental — Sistem Manajemen Penyewaan Mobil (Topik 15)
 
 Repositori Tugas Besar Mata Kuliah **Struktur Data** — Fakultas Informatika, Universitas Telkom.  
