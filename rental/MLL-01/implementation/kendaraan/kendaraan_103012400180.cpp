@@ -150,3 +150,15 @@ void printAllKendaraan(ListKendaraan L) {
         }
     }
 }
+
+int countKendaraan(ListKendaraan L) {
+    // I.S. : list L mungkin kosong
+    // F.S. : mengembalikan jumlah mobil di list L
+    int jumlah = 0;
+    adrKendaraan P = L.first;
+    while (P != NULL) {
+        jumlah = jumlah + 1;
+        P = P->next;
+    }
+    return jumlah;
+}

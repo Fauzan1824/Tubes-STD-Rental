@@ -21,11 +21,12 @@ using namespace std;
 void ujiMLL(ListPenyedia &LP, ListKendaraan &LK) {
     // I.S. : LP dan LK sudah terisi data dummy MLL-01
     // F.S. : hasil uji print, find, insert, dan delete pada MLL-01 tercetak,
-    //        lalu satu penawaran dihapus dari penyedia P01
+    //        lalu uji edit, hitung, dan hapus berdasarkan ID juga tercetak
     adrPenyedia P;
     adrKendaraan M;
     adrRelasi R;
     adrRelasi hapus;
+    adrPenyedia penyediaHapus;
 
     cout << "=== DATA MOBIL (CHILD) ===" << endl;
     printAllKendaraan(LK);
@@ -66,6 +67,27 @@ void ujiMLL(ListPenyedia &LP, ListKendaraan &LK) {
         delete hapus;
     }
     printAllRelasi(P->relasi);
+
+    cout << "\n=== UJI EDIT, HITUNG, DAN HAPUS BERDASARKAN ID ===" << endl;
+    cout << "Jumlah mobil    : " << countKendaraan(LK) << endl;
+    cout << "Jumlah penyedia : " << countPenyedia(LP) << endl;
+    P = findPenyedia(LP, "P02");
+    cout << "Jumlah penawaran P02 : " << countRelasi(P->relasi) << endl;
+    if (updateRelasi(P->relasi, "M04", 460000, 1, "Tersedia")) {
+        cout << "Penawaran M04 di P02 diubah menjadi Rp460000, unit 1" << endl;
+    }
+    if (updatePenyedia(LP, "P02", "Jl. Cihampelas No. 5", "081200001111")) {
+        cout << "Alamat dan kontak P02 diubah" << endl;
+    }
+    printAllRelasi(P->relasi);
+    deleteRelasi(P->relasi, "M02", hapus);
+    if (hapus != NULL) {
+        cout << "Dihapus penawaran mobil M02 dari P02, sisa: " << countRelasi(P->relasi) << endl;
+    }
+    deletePenyedia(LP, "P05", penyediaHapus);
+    if (penyediaHapus != NULL) {
+        cout << "Penyedia " << penyediaHapus->info.nama << " dihapus, sisa penyedia: " << countPenyedia(LP) << endl;
+    }
 }
 
 int main() {
