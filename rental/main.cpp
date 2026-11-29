@@ -13,6 +13,60 @@
 
 using namespace std;
 
+// =========================================================
+// Nama  : A. Najwa Sabrina Nusawan
+// NIM   : 103012400180
+// Bagian: Pengujian MLL-01 (Minggu 11)
+// =========================================================
+void ujiMLL(ListPenyedia &LP, ListKendaraan &LK) {
+    // I.S. : LP dan LK sudah terisi data dummy MLL-01
+    // F.S. : hasil uji print, find, insert, dan delete pada MLL-01 tercetak,
+    //        lalu satu penawaran dihapus dari penyedia P01
+    adrPenyedia P;
+    adrKendaraan M;
+    adrRelasi R;
+    adrRelasi hapus;
+
+    cout << "=== DATA MOBIL (CHILD) ===" << endl;
+    printAllKendaraan(LK);
+
+    cout << "\n=== DATA PENYEDIA BESERTA PENAWARAN (PARENT & RELASI) ===" << endl;
+    printAllPenyedia(LP);
+
+    cout << "\n=== UJI PENCARIAN PENYEDIA P03 ===" << endl;
+    P = findPenyedia(LP, "P03");
+    if (P != NULL) {
+        cout << "Ditemukan: " << P->info.nama << endl;
+        printAllRelasi(P->relasi);
+    } else {
+        cout << "Penyedia tidak ditemukan." << endl;
+    }
+
+    cout << "\n=== UJI PENCARIAN PENAWARAN MOBIL M03 DI PENYEDIA P01 ===" << endl;
+    P = findPenyedia(LP, "P01");
+    R = findRelasi(P->relasi, "M03");
+    if (R != NULL) {
+        cout << "Ditemukan: " << R->valChild->info.merek << " " << R->valChild->info.model
+             << " | Rp" << R->info.harga_sewa_per_hari << "/hari" << endl;
+    } else {
+        cout << "Penawaran tidak ditemukan." << endl;
+    }
+
+    cout << "\n=== UJI TAMBAH PENAWARAN M06 KE PENYEDIA P05 ===" << endl;
+    P = findPenyedia(LP, "P05");
+    M = findKendaraan(LK, "M06");
+    insertLastRelasi(P->relasi, allocateRelasi({900000, 1, "Tersedia"}, M));
+    printAllRelasi(P->relasi);
+
+    cout << "\n=== UJI HAPUS PENAWARAN PERTAMA PENYEDIA P01 ===" << endl;
+    P = findPenyedia(LP, "P01");
+    deleteFirstRelasi(P->relasi, hapus);
+    if (hapus != NULL) {
+        cout << "Dihapus: " << hapus->valChild->info.merek << " " << hapus->valChild->info.model << endl;
+    }
+    printAllRelasi(P->relasi);
+}
+
 int main() {
     ListPenyedia LP;
     ListKendaraan LK;
@@ -26,7 +80,9 @@ int main() {
     loadDummyMLL(LP, LK);
     loadDummyBST(T);
 
-    cout << "=== DATA TRANSAKSI BST - IN-ORDER (URUT TANGGAL MULAI) ===" << endl;
+    ujiMLL(LP, LK);
+
+    cout << "\n=== DATA TRANSAKSI BST - IN-ORDER (URUT TANGGAL MULAI) ===" << endl;
     inOrder(T.root);
 
     cout << "\n=== DATA TRANSAKSI BST - PRE-ORDER ===" << endl;
