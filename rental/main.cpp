@@ -1,7 +1,7 @@
 // =========================================================
 // Nama  : Fauzan Ahmad Choiry
 // NIM   : 103012400120
-// Bagian: Pengujian MLL-01 & BST Part 1 (Minggu 12)
+// Bagian: Pengujian Fungsional Umum MLL-01 & BST Lengkap (Minggu 12)
 // =========================================================
 
 #include <iostream>
@@ -63,6 +63,7 @@ void ujiMLL(ListPenyedia &LP, ListKendaraan &LK) {
     deleteFirstRelasi(P->relasi, hapus);
     if (hapus != NULL) {
         cout << "Dihapus: " << hapus->valChild->info.merek << " " << hapus->valChild->info.model << endl;
+        delete hapus;
     }
     printAllRelasi(P->relasi);
 }
@@ -80,16 +81,37 @@ int main() {
     loadDummyMLL(LP, LK);
     loadDummyBST(T);
 
+    // Pengujian Minggu 11 (MLL-01)
     ujiMLL(LP, LK);
 
+    // Pengujian Minggu 12 (BST Lengkap)
     cout << "\n=== DATA TRANSAKSI BST - IN-ORDER (URUT TANGGAL MULAI) ===" << endl;
-    inOrder(T.root);
+    if (isEmptyBST(T)) {
+        cout << "Tree transaksi kosong." << endl;
+    } else {
+        inOrder(T.root);
+    }
 
     cout << "\n=== DATA TRANSAKSI BST - PRE-ORDER ===" << endl;
     preOrder(T.root);
 
     cout << "\n=== DATA TRANSAKSI BST - POST-ORDER ===" << endl;
     postOrder(T.root);
+
+    cout << "\n=== STATISTIK & EKSTREMUM BST ===" << endl;
+    cout << "Total Node Transaksi : " << countNodesBST(T.root) << endl;
+    cout << "Tinggi Pohon BST     : " << heightBST(T.root) << endl;
+
+    adrBST minNode = findMinBST(T.root);
+    adrBST maxNode = findMaxBST(T.root);
+    if (minNode != NULL) {
+        cout << "Transaksi Paling Awal  : " << minNode->info.tanggal_mulai
+             << " (" << minNode->info.nama_penyewa << ")" << endl;
+    }
+    if (maxNode != NULL) {
+        cout << "Transaksi Paling Akhir : " << maxNode->info.tanggal_mulai
+             << " (" << maxNode->info.nama_penyewa << ")" << endl;
+    }
 
     cout << "\n=== UJI PENCARIAN BST (2026-11-12) ===" << endl;
     adrBST cariT = searchBST(T.root, "2026-11-12");
@@ -100,6 +122,11 @@ int main() {
     } else {
         cout << "Transaksi tidak ditemukan." << endl;
     }
+
+    cout << "\n=== UJI HAPUS NODE BST (2026-11-15 - ROOT 2 ANAK) ===" << endl;
+    deleteBST(T.root, "2026-11-15");
+    cout << "Total Node setelah penghapusan: " << countNodesBST(T.root) << endl;
+    inOrder(T.root);
 
     return 0;
 }

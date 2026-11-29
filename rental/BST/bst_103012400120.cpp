@@ -6,6 +6,12 @@ void createBST(BST &T) {
     T.root = NULL;
 }
 
+bool isEmptyBST(BST T) {
+    // I.S. : tree T terdefinisi
+    // F.S. : mengembalikan true jika T kosong (T.root == NULL), false jika tidak
+    return T.root == NULL;
+}
+
 adrBST allocateBST(infotypeBST x) {
     // I.S. : x berisi data transaksi penyewaan
     // F.S. : mengembalikan alamat node baru dengan info x, left = NULL, right = NULL
@@ -25,6 +31,36 @@ void insertBST(adrBST &root, adrBST P) {
         insertBST(root->left, P);
     } else {
         insertBST(root->right, P);
+    }
+}
+
+void deleteBST(adrBST &root, string tanggal_mulai) {
+    // I.S. : root mungkin kosong
+    // F.S. : node dengan key tanggal_mulai dihapus dari BST jika ditemukan
+    if (root != NULL) {
+        if (tanggal_mulai < root->info.tanggal_mulai) {
+            deleteBST(root->left, tanggal_mulai);
+        } else if (tanggal_mulai > root->info.tanggal_mulai) {
+            deleteBST(root->right, tanggal_mulai);
+        } else {
+            adrBST temp;
+            if (root->left == NULL && root->right == NULL) {
+                delete root;
+                root = NULL;
+            } else if (root->left == NULL) {
+                temp = root;
+                root = root->right;
+                delete temp;
+            } else if (root->right == NULL) {
+                temp = root;
+                root = root->left;
+                delete temp;
+            } else {
+                temp = findMinBST(root->right);
+                root->info = temp->info;
+                deleteBST(root->right, temp->info.tanggal_mulai);
+            }
+        }
     }
 }
 
@@ -79,31 +115,52 @@ void postOrder(adrBST root) {
     }
 }
 
-void deleteBST(adrBST &root, string tanggal_mulai) {
-    // I.S. : root mungkin kosong
-    // F.S. : node dengan key tanggal_mulai dihapus dari BST jika ditemukan
-}
-
 adrBST findMinBST(adrBST root) {
     // I.S. : root mungkin kosong
     // F.S. : mengembalikan alamat node dengan tanggal_mulai paling awal (kiri)
-    return NULL;
+    if (root == NULL) {
+        return NULL;
+    }
+    adrBST P = root;
+    while (P->left != NULL) {
+        P = P->left;
+    }
+    return P;
 }
 
 adrBST findMaxBST(adrBST root) {
     // I.S. : root mungkin kosong
     // F.S. : mengembalikan alamat node dengan tanggal_mulai paling akhir (kanan)
-    return NULL;
+    if (root == NULL) {
+        return NULL;
+    }
+    adrBST P = root;
+    while (P->right != NULL) {
+        P = P->right;
+    }
+    return P;
 }
 
 int heightBST(adrBST root) {
     // I.S. : root mungkin kosong
     // F.S. : mengembalikan tinggi pohon BST (-1 jika kosong)
-    return -1;
+    if (root == NULL) {
+        return -1;
+    }
+    int kiri = heightBST(root->left);
+    int kanan = heightBST(root->right);
+    if (kiri > kanan) {
+        return 1 + kiri;
+    } else {
+        return 1 + kanan;
+    }
 }
 
 int countNodesBST(adrBST root) {
     // I.S. : root mungkin kosong
     // F.S. : mengembalikan jumlah total node pada BST
-    return 0;
+    if (root == NULL) {
+        return 0;
+    }
+    return 1 + countNodesBST(root->left) + countNodesBST(root->right);
 }

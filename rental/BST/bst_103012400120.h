@@ -30,6 +30,7 @@ struct BST {
 };
 
 void createBST(BST &T);
+bool isEmptyBST(BST T);
 adrBST allocateBST(infotypeBST x);
 void insertBST(adrBST &root, adrBST P);
 void deleteBST(adrBST &root, string tanggal_mulai);
