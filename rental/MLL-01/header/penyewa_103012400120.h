@@ -33,5 +33,8 @@ void deleteLastPenyedia(ListPenyedia &L, adrPenyedia &P);
 void deleteAfterPenyedia(ListPenyedia &L, adrPenyedia Prec, adrPenyedia &P);
 adrPenyedia findPenyedia(ListPenyedia L, string id_penyedia);
 void printAllPenyedia(ListPenyedia L);
+bool updatePenyedia(ListPenyedia L, string id_penyedia, string alamatBaru, string kontakBaru);
+int countPenyedia(ListPenyedia L);
+void deletePenyedia(ListPenyedia &L, string id_penyedia, adrPenyedia &P);
 
 #endif

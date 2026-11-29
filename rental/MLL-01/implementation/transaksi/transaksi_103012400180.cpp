@@ -159,3 +159,50 @@ void printAllRelasi(ListRelasi L) {
         }
     }
 }
+
+bool updateRelasi(ListRelasi L, string id_mobil, int hargaBaru, int unitBaru, string statusBaru) {
+    // I.S. : list L mungkin kosong
+    // F.S. : jika penawaran untuk mobil id_mobil ada, harga, jumlah unit, dan
+    //        statusnya diganti dan mengembalikan true. Jika tidak ada, false
+    bool berhasil = false;
+    adrRelasi R = findRelasi(L, id_mobil);
+    if (R != NULL) {
+        R->info.harga_sewa_per_hari = hargaBaru;
+        R->info.jumlah_unit_tersedia = unitBaru;
+        R->info.status_ketersediaan = statusBaru;
+        berhasil = true;
+    }
+    return berhasil;
+}
+
+int countRelasi(ListRelasi L) {
+    // I.S. : list L mungkin kosong
+    // F.S. : mengembalikan jumlah penawaran di list L
+    int jumlah = 0;
+    adrRelasi R = L.first;
+    while (R != NULL) {
+        jumlah = jumlah + 1;
+        R = R->next;
+    }
+    return jumlah;
+}
+
+void deleteRelasi(ListRelasi &L, string id_mobil, adrRelasi &P) {
+    // I.S. : list L mungkin kosong
+    // F.S. : jika penawaran untuk mobil id_mobil ada, elemennya dilepas dari L dan
+    //        alamatnya disimpan di P. Jika tidak ada, P = NULL
+    adrRelasi R = findRelasi(L, id_mobil);
+    if (R == NULL) {
+        P = NULL;
+    } else if (R == L.first) {
+        deleteFirstRelasi(L, P);
+    } else if (R == L.last) {
+        deleteLastRelasi(L, P);
+    } else {
+        P = R;
+        R->prev->next = R->next;
+        R->next->prev = R->prev;
+        P->next = NULL;
+        P->prev = NULL;
+    }
+}

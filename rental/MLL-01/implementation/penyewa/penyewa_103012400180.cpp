@@ -136,3 +136,47 @@ void printAllPenyedia(ListPenyedia L) {
         cout << "========================================" << endl;
     }
 }
+
+bool updatePenyedia(ListPenyedia L, string id_penyedia, string alamatBaru, string kontakBaru) {
+    // I.S. : list L mungkin kosong
+    // F.S. : jika penyedia dengan id_penyedia ada, alamat dan kontaknya diganti
+    //        dan mengembalikan true. Jika tidak ada, mengembalikan false
+    bool berhasil = false;
+    adrPenyedia P = findPenyedia(L, id_penyedia);
+    if (P != NULL) {
+        P->info.alamat = alamatBaru;
+        P->info.kontak = kontakBaru;
+        berhasil = true;
+    }
+    return berhasil;
+}
+
+int countPenyedia(ListPenyedia L) {
+    // I.S. : list L mungkin kosong
+    // F.S. : mengembalikan jumlah elemen penyedia di list L
+    int jumlah = 0;
+    adrPenyedia P = L.first;
+    while (P != NULL) {
+        jumlah = jumlah + 1;
+        P = P->next;
+    }
+    return jumlah;
+}
+
+void deletePenyedia(ListPenyedia &L, string id_penyedia, adrPenyedia &P) {
+    // I.S. : list L mungkin kosong
+    // F.S. : jika penyedia dengan id_penyedia ada, elemennya dilepas dari L dan
+    //        alamatnya disimpan di P. Jika tidak ada, P = NULL
+    adrPenyedia Q;
+    if (isEmptyPenyedia(L)) {
+        P = NULL;
+    } else if (L.first->info.id_penyedia == id_penyedia) {
+        deleteFirstPenyedia(L, P);
+    } else {
+        Q = L.first;
+        while (Q->next != NULL && Q->next->info.id_penyedia != id_penyedia) {
+            Q = Q->next;
+        }
+        deleteAfterPenyedia(L, Q, P);
+    }
+}

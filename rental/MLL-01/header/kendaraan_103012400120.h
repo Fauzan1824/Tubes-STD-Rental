@@ -37,5 +37,6 @@ void deleteLastKendaraan(ListKendaraan &L, adrKendaraan &P);
 void deleteAfterKendaraan(ListKendaraan &L, adrKendaraan Prec, adrKendaraan &P);
 adrKendaraan findKendaraan(ListKendaraan L, string id_mobil);
 void printAllKendaraan(ListKendaraan L);
+int countKendaraan(ListKendaraan L);
 
 #endif

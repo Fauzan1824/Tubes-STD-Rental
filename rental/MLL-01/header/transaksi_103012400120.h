@@ -34,5 +34,8 @@ void deleteLastRelasi(ListRelasi &L, adrRelasi &P);
 void deleteAfterRelasi(ListRelasi &L, adrRelasi Prec, adrRelasi &P);
 adrRelasi findRelasi(ListRelasi L, string id_mobil);
 void printAllRelasi(ListRelasi L);
+bool updateRelasi(ListRelasi L, string id_mobil, int hargaBaru, int unitBaru, string statusBaru);
+int countRelasi(ListRelasi L);
+void deleteRelasi(ListRelasi &L, string id_mobil, adrRelasi &P);
 
 #endif
