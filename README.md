@@ -18,8 +18,8 @@ Aplikasi berbasis C++ CLI untuk mengelola data penyedia rental mobil, katalog mo
 | :--- | :--- | :--- | :--- |
 | 9 | Inisialisasi Proyek & Git | Setup repositori GitHub, .gitignore, dan kerangka proyek Code::Blocks (rental.cbp). | Selesai |
 | 10 | Perancangan ADT MLL & BST | Definisi struktur data dan prototipe header MLL-01 (Parent, Relasi, Child) serta BST (I.S. / F.S.). | Selesai |
-| 11 | Fungsional Umum MLL-01 | Implementasi primitif SLL/DLL (createList, isEmpty, insert, delete, find, printAll), spesifikasi I.S. / F.S., dan data dummy MLL (5 penyedia, 6 mobil, 10 relasi). | Proses |
-| 12 | Fungsional Umum BST | Implementasi operasi dasar BST (insert, delete, search, traversal, min/max, height, countNodes) dan 10 data dummy transaksi. | Belum |
+| 11 | Fungsional Umum MLL-01 | Implementasi primitif SLL/DLL (createList, isEmpty, insert, delete, find, printAll), spesifikasi I.S. / F.S., dan data dummy MLL (5 penyedia, 6 mobil, 10 relasi). | Selesai |
+| 12 | Fungsional Umum BST | Implementasi operasi dasar BST (insert, delete, search, traversal, min/max, height, countNodes) dan 10 data dummy transaksi. | proses |
 | 13 | Fungsional Khusus, Bonus & UI | Implementasi integrasi MLL & BST (Khusus/), fitur tambahan (Bonus/), dan menu CLI interaktif (interface.h/.cpp). | Belum |
 | 14 | Finalisasi & Demo Aplikasi | Pengujian akhir menyeluruh, perbaikan bug, penyusunan laporan akhir, dan presentasi/demo. | Belum |
 
