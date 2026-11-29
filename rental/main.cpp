@@ -1,9 +1,3 @@
-// =========================================================
-// Nama  : Fauzan Ahmad Choiry
-// NIM   : 103012400120
-// Bagian: Pengujian Fungsional Umum MLL-01 & BST Lengkap (Minggu 12)
-// =========================================================
-
 #include <iostream>
 #include "MLL-01/header/penyewa_103012400120.h"
 #include "MLL-01/header/kendaraan_103012400120.h"
@@ -13,11 +7,6 @@
 
 using namespace std;
 
-// =========================================================
-// Nama  : A. Najwa Sabrina Nusawan
-// NIM   : 103012400180
-// Bagian: Pengujian MLL-01 (Minggu 11)
-// =========================================================
 void ujiMLL(ListPenyedia &LP, ListKendaraan &LK) {
     // I.S. : LP dan LK sudah terisi data dummy MLL-01
     // F.S. : hasil uji print, find, insert, dan delete pada MLL-01 tercetak,
@@ -82,13 +71,16 @@ void ujiMLL(ListPenyedia &LP, ListKendaraan &LK) {
     printAllRelasi(P->relasi);
     deleteRelasi(P->relasi, "M02", hapus);
     if (hapus != NULL) {
-        cout << "Dihapus penawaran mobil M02 dari P02, sisa: " << countRelasi(P->relasi) << endl;
-    }
+    cout << "Dihapus penawaran mobil M02 dari P02, sisa: " << countRelasi(P->relasi) << endl;
+    delete hapus;
+}
     deletePenyedia(LP, "P05", penyediaHapus);
     if (penyediaHapus != NULL) {
-        cout << "Penyedia " << penyediaHapus->info.nama << " dihapus, sisa penyedia: " << countPenyedia(LP) << endl;
-    }
+    cout << "Penyedia " << penyediaHapus->info.nama << " dihapus, sisa penyedia: " << countPenyedia(LP) << endl;
+    delete penyediaHapus;
 }
+    }
+
 
 int main() {
     ListPenyedia LP;
