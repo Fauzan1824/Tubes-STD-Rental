@@ -49,7 +49,7 @@ void loadDummyMLL(ListPenyedia &LP, ListKendaraan &LK) {
 void loadDummyBST(BST &T) {
     // I.S. : Tree T terdefinisi (kosong)
     // F.S. : Tree T terisi 10 node data transaksi penyewaan berdasarkan tanggal_mulai
-    insertBST(T.root, allocateBST({"2026-11-15", 1001, "Fauzan Ahmad", "P01", "M01", "2026-11-17", 700000, "Lunas", "Sudah Kembali"}));
+    insertBST(T.root, allocateBST({"2026-11-15", 1001, "Adi Susanto", "P01", "M01", "2026-11-17", 700000, "Lunas", "Sudah Kembali"}));
     insertBST(T.root, allocateBST({"2026-11-08", 1002, "Putra Rizaqi", "P02", "M02", "2026-11-10", 640000, "Lunas", "Sudah Kembali"}));
     insertBST(T.root, allocateBST({"2026-11-22", 1003, "Budi Santoso", "P04", "M06", "2026-11-24", 1900000, "Lunas", "Sudah Kembali"}));
     insertBST(T.root, allocateBST({"2026-11-04", 1004, "Siti Aminah", "P03", "M05", "2026-11-06", 560000, "Lunas", "Sudah Kembali"}));
