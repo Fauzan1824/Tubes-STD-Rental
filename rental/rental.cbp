@@ -36,8 +36,8 @@
 		<Unit filename="BST/bst_103012400120.h" />
 		<Unit filename="Bonus/bonus.cpp" />
 		<Unit filename="Bonus/bonus.h" />
-		<Unit filename="Khusus/khusus.cpp" />
-		<Unit filename="Khusus/khusus.h" />
+		<Unit filename="Khusus/khusus_103012400120.cpp" />
+		<Unit filename="Khusus/khusus_103012400120.h" />
 		<Unit filename="MLL-01/header/kendaraan_103012400120.h" />
 		<Unit filename="MLL-01/header/penyewa_103012400120.h" />
 		<Unit filename="MLL-01/header/transaksi_103012400120.h" />
