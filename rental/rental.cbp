@@ -42,11 +42,8 @@
 		<Unit filename="MLL-01/header/penyewa_103012400120.h" />
 		<Unit filename="MLL-01/header/transaksi_103012400120.h" />
 		<Unit filename="MLL-01/implementation/kendaraan/kendaraan_103012400180.cpp" />
-		<Unit filename="MLL-01/implementation/kendaraan/kendaraan_anggota1.cpp" />
 		<Unit filename="MLL-01/implementation/penyewa/penyewa_103012400180.cpp" />
-		<Unit filename="MLL-01/implementation/penyewa/penyewa_anggota1.cpp" />
 		<Unit filename="MLL-01/implementation/transaksi/transaksi_103012400180.cpp" />
-		<Unit filename="MLL-01/implementation/transaksi/transaksi_anggota1.cpp" />
 		<Unit filename="dummy_103012400120.cpp" />
 		<Unit filename="dummy_103012400120.h" />
 		<Unit filename="interface.cpp" />
