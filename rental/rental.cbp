@@ -34,8 +34,8 @@
 		</Compiler>
 		<Unit filename="BST/bst_103012400120.cpp" />
 		<Unit filename="BST/bst_103012400120.h" />
-		<Unit filename="Bonus/bonus.cpp" />
-		<Unit filename="Bonus/bonus.h" />
+		<Unit filename="Bonus/bonus_103012400180.cpp" />
+		<Unit filename="Bonus/bonus_103012400180.h" />
 		<Unit filename="Khusus/khusus_103012400120.cpp" />
 		<Unit filename="Khusus/khusus_103012400120.h" />
 		<Unit filename="MLL-01/header/kendaraan_103012400120.h" />
@@ -46,8 +46,8 @@
 		<Unit filename="MLL-01/implementation/transaksi/transaksi_103012400180.cpp" />
 		<Unit filename="dummy_103012400120.cpp" />
 		<Unit filename="dummy_103012400120.h" />
-		<Unit filename="interface.cpp" />
-		<Unit filename="interface.h" />
+		<Unit filename="interface_103012400120.h" />
+		<Unit filename="interface_103012400180.cpp" />
 		<Unit filename="main.cpp" />
 		<Extensions />
 	</Project>
