@@ -1,16 +1,15 @@
-
 #include "bonus_103012400180.h"
 
 int hitungPendapatanPenyedia(adrBST root, string id_penyedia) {
     // I.S. : root BST terdefinisi, id_penyedia terisi
-    // F.S. : mengembalikan jumlah total_biaya dari seluruh transaksi milik id_penyedia
+    // F.S. : mengembalikan jumlah total_biaya dari seluruh transaksi lunas milik id_penyedia
     int total;
     if (root == NULL) {
         total = 0;
     } else {
         total = hitungPendapatanPenyedia(root->left, id_penyedia)
               + hitungPendapatanPenyedia(root->right, id_penyedia);
-        if (root->info.id_penyedia == id_penyedia) {
+        if (root->info.id_penyedia == id_penyedia && root->info.status_pembayaran == "Lunas") {
             total = total + root->info.total_biaya;
         }
     }
@@ -19,14 +18,16 @@ int hitungPendapatanPenyedia(adrBST root, string id_penyedia) {
 
 int hitungPendapatanTotal(adrBST root) {
     // I.S. : root BST terdefinisi
-    // F.S. : mengembalikan jumlah total_biaya dari seluruh transaksi di BST
+    // F.S. : mengembalikan jumlah total_biaya dari seluruh transaksi lunas di BST
     int total;
     if (root == NULL) {
         total = 0;
     } else {
-        total = root->info.total_biaya
-              + hitungPendapatanTotal(root->left)
+        total = hitungPendapatanTotal(root->left)
               + hitungPendapatanTotal(root->right);
+        if (root->info.status_pembayaran == "Lunas") {
+            total = total + root->info.total_biaya;
+        }
     }
     return total;
 }

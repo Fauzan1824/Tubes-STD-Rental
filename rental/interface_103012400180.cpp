@@ -76,6 +76,12 @@ void menuMLL(ListPenyedia &LP, ListKendaraan &LK) {
             deletePenyedia(LP, idP, hapus);
             if (hapus != NULL) {
                 cout << "[Berhasil] Penyedia " << hapus->info.nama << " dihapus." << endl;
+                adrRelasi R;
+                while (!isEmptyRelasi(hapus->relasi)) {
+                    deleteFirstRelasi(hapus->relasi, R);
+                    delete R;
+                }
+                delete hapus;
             } else {
                 cout << "[Gagal] Penyedia tidak ditemukan." << endl;
             }
@@ -110,7 +116,11 @@ void menuMLL(ListPenyedia &LP, ListKendaraan &LK) {
             } else {
                 cout << "Harga baru per hari  : "; cin >> harga;
                 cout << "Jumlah unit baru     : "; cin >> unit;
-                if (updateRelasi(P->relasi, idM, harga, unit, (unit > 0 ? "Tersedia" : "Habis"))) {
+                string statusBaru = "Habis";
+                if (unit > 0) {
+                    statusBaru = "Tersedia";
+                }
+                if (updateRelasi(P->relasi, idM, harga, unit, statusBaru)) {
                     cout << "[Berhasil] Penawaran diubah." << endl;
                 } else {
                     cout << "[Gagal] Penawaran tidak ditemukan." << endl;
@@ -128,6 +138,7 @@ void menuMLL(ListPenyedia &LP, ListKendaraan &LK) {
                 deleteRelasi(P->relasi, idM, hapus);
                 if (hapus != NULL) {
                     cout << "[Berhasil] Penawaran dihapus." << endl;
+                    delete hapus;
                 } else {
                     cout << "[Gagal] Penawaran tidak ditemukan." << endl;
                 }
@@ -161,11 +172,23 @@ void menuBST(BST &T) {
         }
 
         if (pilih == 1) {
-            if (isEmptyBST(T)) { cout << "Data transaksi masih kosong." << endl; } else { inOrder(T.root); }
+            if (isEmptyBST(T)) {
+                cout << "Data transaksi masih kosong." << endl;
+            } else {
+                inOrder(T.root);
+            }
         } else if (pilih == 2) {
-            if (isEmptyBST(T)) { cout << "Data transaksi masih kosong." << endl; } else { preOrder(T.root); }
+            if (isEmptyBST(T)) {
+                cout << "Data transaksi masih kosong." << endl;
+            } else {
+                preOrder(T.root);
+            }
         } else if (pilih == 3) {
-            if (isEmptyBST(T)) { cout << "Data transaksi masih kosong." << endl; } else { postOrder(T.root); }
+            if (isEmptyBST(T)) {
+                cout << "Data transaksi masih kosong." << endl;
+            } else {
+                postOrder(T.root);
+            }
         } else if (pilih == 4) {
             string tgl;
             cout << "Tanggal mulai (YYYY-MM-DD): "; cin >> tgl;
