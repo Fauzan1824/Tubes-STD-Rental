@@ -54,8 +54,13 @@ Aplikasi **Rental.in** berbasis C++ CLI untuk mengelola data penyedia rental mob
 
 ---
 
+## Cara Menjalankan Program
+1. Buka file proyek `rental/rental.cbp` menggunakan **Code::Blocks** (compiler MinGW GNU GCC).
+2. Tekan **F9** (*Build and Run*) untuk mengompilasi dan menjalankan program.
+3. Pilih menu `1`–`4` pada konsol untuk mengakses fitur MLL-01, BST, Fungsional Khusus, dan Fitur Bonus.
 ## Struktur Direktori
 
+---
 ```text
 Tubes-STD-Rental/
 ├── .gitignore
