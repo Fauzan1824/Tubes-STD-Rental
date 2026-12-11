@@ -1,3 +1,9 @@
+// =========================================================
+// Nama  : Fauzan Ahmad Choiry
+// NIM   : 103012400120
+// Bagian: Deklarasi ADT Binary Search Tree (BST)
+// =========================================================
+
 #ifndef BST_H
 #define BST_H
 
@@ -6,11 +12,11 @@
 using namespace std;
 
 struct infotypeBST {
-    string tanggal_mulai;
     int nomor_booking;
     string nama_penyewa;
     string id_penyedia;
     string id_mobil;
+    string tanggal_mulai;
     string tanggal_selesai;
     int total_biaya;
     string status_pembayaran;

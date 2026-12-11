@@ -1,14 +1,14 @@
 # depslib dependency file v1.0
 1794751810 source:d:\tubes std\tubes-std-rental\rental\bonus\bonus.cpp
 
-1795953972 source:d:\tubes std\tubes-std-rental\rental\bst\bst_103012400120.cpp
+1796994978 source:d:\tubes std\tubes-std-rental\rental\bst\bst_103012400120.cpp
 	"bst_103012400120.h"
 
-1795953958 d:\tubes std\tubes-std-rental\rental\bst\bst_103012400120.h
+1796995312 d:\tubes std\tubes-std-rental\rental\bst\bst_103012400120.h
 	<iostream>
 	<string>
 
-1796117806 source:d:\tubes std\tubes-std-rental\rental\dummy_103012400120.cpp
+1796994728 source:d:\tubes std\tubes-std-rental\rental\dummy_103012400120.cpp
 	"dummy_103012400120.h"
 
 1795954000 d:\tubes std\tubes-std-rental\rental\dummy_103012400120.h
@@ -31,13 +31,16 @@
 
 1794751852 source:d:\tubes std\tubes-std-rental\rental\khusus\khusus.cpp
 
-1795704251 source:d:\tubes std\tubes-std-rental\rental\main.cpp
+1796994430 source:d:\tubes std\tubes-std-rental\rental\main.cpp
 	<iostream>
+	<cstdlib>
+	<ctime>
 	"MLL-01/header/penyewa_103012400120.h"
 	"MLL-01/header/kendaraan_103012400120.h"
 	"MLL-01/header/transaksi_103012400120.h"
 	"BST/bst_103012400120.h"
 	"dummy_103012400120.h"
+	"interface_103012400120.h"
 
 1795956542 source:d:\tubes std\tubes-std-rental\rental\mll-01\implementation\kendaraan\kendaraan_103012400180.cpp
 	"../../header/kendaraan_103012400120.h"
@@ -53,4 +56,34 @@
 	"../../header/transaksi_103012400120.h"
 
 1794751885 source:d:\tubes std\tubes-std-rental\rental\mll-01\implementation\transaksi\transaksi_anggota1.cpp
+
+1796994673 source:d:\tubes std\tubes-std-rental\rental\khusus\khusus_103012400120.cpp
+	"khusus_103012400120.h"
+
+1796994692 d:\tubes std\tubes-std-rental\rental\khusus\khusus_103012400120.h
+	"../MLL-01/header/penyewa_103012400120.h"
+	"../MLL-01/header/kendaraan_103012400120.h"
+	"../MLL-01/header/transaksi_103012400120.h"
+	"../BST/bst_103012400120.h"
+
+1796645421 source:d:\tubes std\tubes-std-rental\rental\bonus\bonus_103012400180.cpp
+	"bonus_103012400180.h"
+
+1796645000 d:\tubes std\tubes-std-rental\rental\bonus\bonus_103012400180.h
+	"../MLL-01/header/penyewa_103012400120.h"
+	"../MLL-01/header/kendaraan_103012400120.h"
+	"../MLL-01/header/transaksi_103012400120.h"
+	"../BST/bst_103012400120.h"
+
+1796994740 source:d:\tubes std\tubes-std-rental\rental\interface_103012400180.cpp
+	<iostream>
+	"interface_103012400120.h"
+	"Bonus/bonus_103012400180.h"
+
+1796117679 d:\tubes std\tubes-std-rental\rental\interface_103012400120.h
+	"MLL-01/header/penyewa_103012400120.h"
+	"MLL-01/header/kendaraan_103012400120.h"
+	"MLL-01/header/transaksi_103012400120.h"
+	"BST/bst_103012400120.h"
+	"Khusus/khusus_103012400120.h"
 

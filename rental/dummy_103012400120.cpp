@@ -49,14 +49,14 @@ void loadDummyMLL(ListPenyedia &LP, ListKendaraan &LK) {
 void loadDummyBST(BST &T) {
     // I.S. : Tree T terdefinisi (kosong)
     // F.S. : Tree T terisi 10 node data transaksi penyewaan berdasarkan tanggal_mulai
-    insertBST(T.root, allocateBST({"2026-11-15", 1001, "Adi Susanto", "P01", "M01", "2026-11-17", 700000, "Lunas", "Sudah Kembali"}));
-    insertBST(T.root, allocateBST({"2026-11-08", 1002, "Putra Rizaqi", "P02", "M02", "2026-11-10", 640000, "Lunas", "Sudah Kembali"}));
-    insertBST(T.root, allocateBST({"2026-11-22", 1003, "Budi Santoso", "P04", "M06", "2026-11-24", 1900000, "Lunas", "Sudah Kembali"}));
-    insertBST(T.root, allocateBST({"2026-11-04", 1004, "Siti Aminah", "P03", "M05", "2026-11-06", 560000, "Lunas", "Sudah Kembali"}));
-    insertBST(T.root, allocateBST({"2026-11-12", 1005, "Rizky Pratama", "P01", "M03", "2026-11-14", 1100000, "Lunas", "Sudah Kembali"}));
-    insertBST(T.root, allocateBST({"2026-11-18", 1006, "Nadia Putri", "P02", "M04", "2026-11-20", 900000, "Lunas", "Sudah Kembali"}));
-    insertBST(T.root, allocateBST({"2026-11-26", 1007, "Dimas Anggara", "P05", "M04", "2026-11-28", 860000, "Lunas", "Belum Kembali"}));
-    insertBST(T.root, allocateBST({"2026-11-02", 1008, "Ayu Lestari", "P03", "M01", "2026-11-03", 330000, "Lunas", "Sudah Kembali"}));
-    insertBST(T.root, allocateBST({"2026-11-10", 1009, "Farhan Kamil", "P04", "M03", "2026-11-11", 520000, "Lunas", "Sudah Kembali"}));
-    insertBST(T.root, allocateBST({"2026-11-20", 1010, "Rina Marlina", "P01", "M02", "2026-11-21", 300000, "Lunas", "Sudah Kembali"}));
+    insertBST(T.root, allocateBST({1001, "Adi Susanto", "P01", "M01", "2026-11-15", "2026-11-17", 700000, "Lunas", "Sudah Kembali"}));
+    insertBST(T.root, allocateBST({1002, "Putra Rizaqi", "P02", "M02", "2026-11-08", "2026-11-10", 640000, "Lunas", "Sudah Kembali"}));
+    insertBST(T.root, allocateBST({1003, "Budi Santoso", "P04", "M06", "2026-11-22", "2026-11-24", 1900000, "Lunas", "Sudah Kembali"}));
+    insertBST(T.root, allocateBST({1004, "Siti Aminah", "P03", "M05", "2026-11-04", "2026-11-06", 560000, "Lunas", "Sudah Kembali"}));
+    insertBST(T.root, allocateBST({1005, "Rizky Pratama", "P01", "M03", "2026-11-12", "2026-11-14", 1100000, "Lunas", "Sudah Kembali"}));
+    insertBST(T.root, allocateBST({1006, "Nadia Putri", "P02", "M04", "2026-11-18", "2026-11-20", 900000, "Lunas", "Sudah Kembali"}));
+    insertBST(T.root, allocateBST({1007, "Dimas Anggara", "P05", "M04", "2026-11-26", "2026-11-28", 860000, "Lunas", "Belum Kembali"}));
+    insertBST(T.root, allocateBST({1008, "Ayu Lestari", "P03", "M01", "2026-11-02", "2026-11-03", 330000, "Lunas", "Sudah Kembali"}));
+    insertBST(T.root, allocateBST({1009, "Farhan Kamil", "P04", "M03", "2026-11-10", "2026-11-11", 520000, "Lunas", "Sudah Kembali"}));
+    insertBST(T.root, allocateBST({1010, "Rina Marlina", "P01", "M02", "2026-11-20", "2026-11-21", 300000, "Lunas", "Sudah Kembali"}));
 }
