@@ -43,7 +43,7 @@ void menuMLL(ListPenyedia &LP, ListKendaraan &LK) {
                      << " | " << P->info.kontak << endl;
                 printAllRelasi(P->relasi);
             } else {
-                cout << "Penyedia tidak ditemukan." << endl;
+                cout << "[Gagal] Penyedia tidak ditemukan." << endl;
             }
         } else if (pilih == 4) {
             infotypePenyedia data;
@@ -61,13 +61,14 @@ void menuMLL(ListPenyedia &LP, ListKendaraan &LK) {
         } else if (pilih == 5) {
             string idP, alamat, kontak;
             cout << "ID Penyedia          : "; cin >> idP;
-            cin.ignore(1000, '\n');
-            cout << "Alamat baru          : "; getline(cin, alamat);
-            cout << "Kontak baru          : "; cin >> kontak;
-            if (updatePenyedia(LP, idP, alamat, kontak)) {
-                cout << "[Berhasil] Data penyedia diubah." << endl;
-            } else {
+            if (findPenyedia(LP, idP) == NULL) {
                 cout << "[Gagal] Penyedia tidak ditemukan." << endl;
+            } else {
+                cin.ignore(1000, '\n');
+                cout << "Alamat baru          : "; getline(cin, alamat);
+                cout << "Kontak baru          : "; cin >> kontak;
+                updatePenyedia(LP, idP, alamat, kontak);
+                cout << "[Berhasil] Data penyedia diubah." << endl;
             }
         } else if (pilih == 6) {
             string idP;
@@ -89,52 +90,58 @@ void menuMLL(ListPenyedia &LP, ListKendaraan &LK) {
             string idP, idM;
             infotypeRelasi data;
             cout << "ID Penyedia          : "; cin >> idP;
-            cout << "ID Mobil             : "; cin >> idM;
             adrPenyedia P = findPenyedia(LP, idP);
-            adrKendaraan M = findKendaraan(LK, idM);
             if (P == NULL) {
                 cout << "[Gagal] Penyedia tidak ditemukan." << endl;
-            } else if (M == NULL) {
-                cout << "[Gagal] Mobil tidak ada di katalog." << endl;
-            } else if (findRelasi(P->relasi, idM) != NULL) {
-                cout << "[Gagal] Penyedia sudah menawarkan mobil ini." << endl;
             } else {
-                cout << "Harga sewa per hari  : "; cin >> data.harga_sewa_per_hari;
-                cout << "Jumlah unit          : "; cin >> data.jumlah_unit_tersedia;
-                data.status_ketersediaan = "Tersedia";
-                insertLastRelasi(P->relasi, allocateRelasi(data, M));
-                cout << "[Berhasil] Penawaran ditambahkan." << endl;
+                cout << "ID Mobil             : "; cin >> idM;
+                adrKendaraan M = findKendaraan(LK, idM);
+                if (M == NULL) {
+                    cout << "[Gagal] Mobil tidak ada di katalog." << endl;
+                } else if (findRelasi(P->relasi, idM) != NULL) {
+                    cout << "[Gagal] Penyedia sudah menawarkan mobil ini." << endl;
+                } else {
+                    cout << "Harga sewa per hari  : "; cin >> data.harga_sewa_per_hari;
+                    cout << "Jumlah unit          : "; cin >> data.jumlah_unit_tersedia;
+                    data.status_ketersediaan = "Habis";
+                    if (data.jumlah_unit_tersedia > 0) {
+                        data.status_ketersediaan = "Tersedia";
+                    }
+                    insertLastRelasi(P->relasi, allocateRelasi(data, M));
+                    cout << "[Berhasil] Penawaran ditambahkan." << endl;
+                }
             }
         } else if (pilih == 8) {
             string idP, idM;
             int harga, unit;
             cout << "ID Penyedia          : "; cin >> idP;
-            cout << "ID Mobil             : "; cin >> idM;
             adrPenyedia P = findPenyedia(LP, idP);
             if (P == NULL) {
                 cout << "[Gagal] Penyedia tidak ditemukan." << endl;
             } else {
-                cout << "Harga baru per hari  : "; cin >> harga;
-                cout << "Jumlah unit baru     : "; cin >> unit;
-                string statusBaru = "Habis";
-                if (unit > 0) {
-                    statusBaru = "Tersedia";
-                }
-                if (updateRelasi(P->relasi, idM, harga, unit, statusBaru)) {
-                    cout << "[Berhasil] Penawaran diubah." << endl;
-                } else {
+                cout << "ID Mobil             : "; cin >> idM;
+                if (findRelasi(P->relasi, idM) == NULL) {
                     cout << "[Gagal] Penawaran tidak ditemukan." << endl;
+                } else {
+                    cout << "Harga baru per hari  : "; cin >> harga;
+                    cout << "Jumlah unit baru     : "; cin >> unit;
+                    string statusBaru = "Habis";
+                    if (unit > 0) {
+                        statusBaru = "Tersedia";
+                    }
+                    updateRelasi(P->relasi, idM, harga, unit, statusBaru);
+                    cout << "[Berhasil] Penawaran diubah." << endl;
                 }
             }
         } else if (pilih == 9) {
             string idP, idM;
             adrRelasi hapus;
             cout << "ID Penyedia          : "; cin >> idP;
-            cout << "ID Mobil             : "; cin >> idM;
             adrPenyedia P = findPenyedia(LP, idP);
             if (P == NULL) {
                 cout << "[Gagal] Penyedia tidak ditemukan." << endl;
             } else {
+                cout << "ID Mobil             : "; cin >> idM;
                 deleteRelasi(P->relasi, idM, hapus);
                 if (hapus != NULL) {
                     cout << "[Berhasil] Penawaran dihapus." << endl;
@@ -198,7 +205,7 @@ void menuBST(BST &T) {
                      << " | Penyedia " << N->info.id_penyedia << " | Mobil " << N->info.id_mobil
                      << " | Rp" << N->info.total_biaya << " (" << N->info.status_pengembalian << ")" << endl;
             } else {
-                cout << "Transaksi tidak ditemukan." << endl;
+                cout << "[Gagal] Transaksi tidak ditemukan." << endl;
             }
         } else if (pilih == 5) {
             string tgl;
@@ -261,19 +268,35 @@ void menuKhusus(ListPenyedia &LP, ListKendaraan &LK, BST &T) {
             cin.ignore(1000, '\n');
             cout << "Nama Penyewa                 : "; getline(cin, data.nama_penyewa);
             cout << "ID Penyedia (cth P01)        : "; cin >> data.id_penyedia;
-            cout << "ID Mobil (cth M01)           : "; cin >> data.id_mobil;
-            cout << "Tanggal Mulai (YYYY-MM-DD)   : "; cin >> data.tanggal_mulai;
-            cout << "Tanggal Selesai (YYYY-MM-DD) : "; cin >> data.tanggal_selesai;
-            cout << "Durasi Sewa (hari)           : "; cin >> durasi;
-            prosesSewaBaru(LP, T, data, durasi);
+            adrPenyedia P = findPenyedia(LP, data.id_penyedia);
+            if (P == NULL) {
+                cout << "[Gagal] ID Penyedia '" << data.id_penyedia << "' tidak ditemukan." << endl;
+            } else {
+                cout << "ID Mobil (cth M01)           : "; cin >> data.id_mobil;
+                adrRelasi R = findRelasi(P->relasi, data.id_mobil);
+                if (R == NULL) {
+                    cout << "[Gagal] Penyedia " << P->info.nama << " tidak menawarkan mobil '" << data.id_mobil << "'." << endl;
+                } else if (R->info.jumlah_unit_tersedia <= 0) {
+                    cout << "[Gagal] Stok unit mobil " << R->valChild->info.model << " di " << P->info.nama << " sedang habis." << endl;
+                } else {
+                    cout << "Tanggal Mulai (YYYY-MM-DD)   : "; cin >> data.tanggal_mulai;
+                    cout << "Tanggal Selesai (YYYY-MM-DD) : "; cin >> data.tanggal_selesai;
+                    cout << "Durasi Sewa (hari)           : "; cin >> durasi;
+                    prosesSewaBaru(LP, T, data, durasi);
+                }
+            }
         } else if (pilih == 4) {
             string idP;
             int ketemu = 0;
             cout << "Masukkan ID Penyedia (cth P01): "; cin >> idP;
-            cout << "\n=== RIWAYAT TRANSAKSI PENYEDIA " << idP << " ===" << endl;
-            tampilkanTransaksiPenyedia(T.root, idP, ketemu);
-            if (ketemu == 0) {
-                cout << "Belum ada transaksi untuk penyedia ini." << endl;
+            if (findPenyedia(LP, idP) == NULL) {
+                cout << "[Gagal] Penyedia tidak ditemukan." << endl;
+            } else {
+                cout << "\n=== RIWAYAT TRANSAKSI PENYEDIA " << idP << " ===" << endl;
+                tampilkanTransaksiPenyedia(T.root, idP, ketemu);
+                if (ketemu == 0) {
+                    cout << "Belum ada transaksi untuk penyedia ini." << endl;
+                }
             }
         } else if (pilih != 0) {
             cout << "Pilihan tidak valid." << endl;
@@ -311,7 +334,7 @@ void menuBonus(ListPenyedia &LP, ListKendaraan &LK, BST &T) {
             if (findPenyedia(LP, idP) != NULL) {
                 cout << "Total pendapatan " << idP << " : Rp" << hitungPendapatanPenyedia(T.root, idP) << endl;
             } else {
-                cout << "Penyedia tidak ditemukan." << endl;
+                cout << "[Gagal] Penyedia tidak ditemukan." << endl;
             }
         } else if (pilih == 3) {
             int jumlah = 0;
@@ -329,7 +352,7 @@ void menuBonus(ListPenyedia &LP, ListKendaraan &LK, BST &T) {
             cout << "ID Mobil: "; cin >> idM;
             adrKendaraan M = findKendaraan(LK, idM);
             if (M == NULL) {
-                cout << "Mobil tidak ditemukan di katalog." << endl;
+                cout << "[Gagal] Mobil tidak ditemukan di katalog." << endl;
             } else if (rataRataHargaMobil(LP, idM) == 0) {
                 cout << "Belum ada penyedia yang menawarkan " << M->info.model << "." << endl;
             } else {
