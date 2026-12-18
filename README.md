@@ -23,7 +23,7 @@ Aplikasi **Rental.in** berbasis C++ CLI untuk mengelola data penyedia rental mob
 | 11 | Fungsional Umum MLL-01 | Implementasi primitif SLL/DLL (`createList`, `isEmpty`, `insert`, `delete`, `find`, `printAll`, `update`, `count`), spesifikasi I.S. / F.S., dan data dummy MLL (5 penyedia, 6 mobil, 10 relasi). | Selesai |
 | 12 | Fungsional Umum BST | Implementasi operasi dasar BST (`insert`, `delete`, `search`, traversal, `min`/`max`, `height`, `countNodes`) dan 10 data dummy transaksi. | Selesai |
 | 13 | Fungsional Khusus, Bonus & UI | Implementasi integrasi MLL & BST (`Khusus/`), fitur statistik & pengembalian (`Bonus/`), serta menu CLI interaktif (`interface`). | Selesai |
-| 14 | Finalisasi & Demo Aplikasi | Pengujian akhir menyeluruh, dealokasi memori & pembersihan repositori, penyusunan laporan akhir, dan presentasi/demo. | Proses |
+| 14 | Finalisasi & Demo Aplikasi | Pengujian akhir menyeluruh, dealokasi memori & pembersihan repositori, penyusunan laporan akhir, dan presentasi/demo. | Selesai |
 
 ---
 
