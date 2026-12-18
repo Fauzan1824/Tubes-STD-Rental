@@ -10,7 +10,7 @@ Aplikasi **Rental.in** berbasis C++ CLI (*Command Line Interface*) untuk mengelo
 | Nama | NIM | Tanggung Jawab & Modul yang Dikerjakan |
 | :--- | :--- | :--- |
 | **Fauzan Ahmad Choiry** | `103012400120` | • Perancangan Header ADT MLL-01 (`MLL-01/header/kendaraan_103012400120.h`, `penyewa_103012400120.h`, `transaksi_103012400120.h`)<br>• Implementasi Primitif Child MLL-01 (`MLL-01/implementation/kendaraan/kendaraan_103012400120.cpp`)<br>• Perancangan & Implementasi ADT BST (`BST/bst_103012400120.h`, `BST/bst_103012400120.cpp`)<br>• Penyusunan Data Dummy Awal MLL-01 & BST (`dummy_103012400120.h`, `dummy_103012400120.cpp`)<br>• Modul Fungsional Khusus / Integrasi MLL & BST (`Khusus/khusus_103012400120.h`, `Khusus/khusus_103012400120.cpp`)<br>• Deklarasi Header Antarmuka (`interface_103012400120.h`) & Program Utama (`main.cpp`) |
-| **A. Najwa Sabrina Nusawan** | `103012400180` | • Implementasi Primitif Parent & Relasi MLL-01 (`MLL-01/implementation/penyewa/penyewa_103012400180.cpp`, `transaksi/transaksi_103012400180.cpp`)<br>• Modul Fungsional Saran / Bonus (`Bonus/bonus_103012400180.h`, `Bonus/bonus_103012400180.cpp`)<br>• Implementasi Antarmuka Menu CLI Interaktif & Validasi Input (`interface_103012400180.cpp`) |
+| **A. Najwa Sabrina Nusawan** | `103012400180` | • Implementasi Primitif Parent & Relasi MLL-01 (`MLL-01/implementation/penyewa/penyewa_103012400180.cpp`, `transaksi/transaksi_103012400180.cpp`)<br>• Modul Fungsional Saran / Bonus (`Bonus/bonus_103012400180.h`, `Bonus/bonus_103012400180.cpp`)<br>• Implementasi Antarmuka Menu CLI Interaktif & Validasi Input (`interface_103012400180.cpp`) & Program Utama (`main.cpp`) |
 
 ---
 
